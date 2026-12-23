@@ -8,9 +8,19 @@
 #include <cstddef>                    // size_t etc
 #include <cstdint>                    // uint64_t etc
 
-#define LLVM_VERSION_GE(major, minor)                                          \
+#define LLVM_VERSION_GE_RAW(major, minor)                                      \
   (LLVM_VERSION_MAJOR > (major) ||                                             \
    LLVM_VERSION_MAJOR == (major) && LLVM_VERSION_MINOR >= (minor))
+
+// Early LLVM 24.0.0git forks (such as sof-llvm v0.7) report LLVM_VERSION_MAJOR
+// == 24 but predate the late-LLVM-24 RunCodeGen / CAPI library-options
+// transition. Gate 24.0+ wrapper paths on <llvm/Passes/RunCodeGen.h>.
+#if LLVM_VERSION_MAJOR == 24 && !__has_include("llvm/Passes/RunCodeGen.h")
+#define LLVM_VERSION_GE(major, minor)                                          \
+  ((major) < 24 && LLVM_VERSION_GE_RAW((major), (minor)))
+#else
+#define LLVM_VERSION_GE(major, minor) LLVM_VERSION_GE_RAW((major), (minor))
+#endif
 
 #define LLVM_VERSION_LT(major, minor) (!LLVM_VERSION_GE((major), (minor)))
 

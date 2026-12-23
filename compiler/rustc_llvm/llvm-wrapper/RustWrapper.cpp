@@ -885,6 +885,8 @@ extern "C" uint32_t LLVMRustDebugMetadataVersion() {
 
 extern "C" uint32_t LLVMRustVersionMajor() { return LLVM_VERSION_MAJOR; }
 
+extern "C" bool LLVMRustHasLLVM24CAPI() { return LLVM_VERSION_GE(24, 0); }
+
 // FFI equivalent of LLVM's `llvm::Module::ModFlagBehavior`.
 // Must match the layout of
 // `rustc_codegen_llvm::llvm::ffi::ModuleFlagMergeBehavior`.

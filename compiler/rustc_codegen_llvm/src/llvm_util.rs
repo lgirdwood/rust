@@ -162,7 +162,7 @@ unsafe fn configure_llvm(sess: &EarlySession) {
         //
         // Note that Rust was a motivating example in the design of this flag. See
         // https://reviews.llvm.org/D143229.
-        if get_version() >= (24, 0, 0) {
+        if get_version() >= (24, 0, 0) && llvm::LLVMRustHasLLVM24CAPI() {
             add("-auto-upgrade-debug-info=false", false);
         } else {
             add("-disable-auto-upgrade-debug-info", false);

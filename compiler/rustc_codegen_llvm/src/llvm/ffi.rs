@@ -2263,6 +2263,10 @@ unsafe extern "C" {
     /// assert their equality in `configure_llvm`.
     pub(crate) safe fn LLVMRustVersionMajor() -> u32;
 
+    /// Returns true if the linked LLVM supports late-LLVM-24 APIs/CLI flags
+    /// (such as `-auto-upgrade-debug-info=false` and `RunCodeGen.h`).
+    pub(crate) safe fn LLVMRustHasLLVM24CAPI() -> bool;
+
     /// Add LLVM module flags.
     ///
     /// In order for Rust-C LTO to work, module flags must be compatible with Clang. What
