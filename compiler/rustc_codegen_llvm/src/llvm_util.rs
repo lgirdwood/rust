@@ -430,6 +430,9 @@ fn update_target_reliable_float_cfg(target: &Target, cfg: &mut TargetConfig) {
     let (major, _, _) = version;
 
     cfg.has_reliable_f16 = match (target_arch, target_os) {
+        // The experimental Xtensa LLVM backend lacks ISD::FP_TO_FP16 / FP16_TO_FP
+        // lowering when single-precision FP (+fp) is enabled.
+        (Arch::Xtensa, _) => false,
         // MinGW ABI bugs <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=115054> resolved in GCC 16
         // but our toolchain hasn't been updated.
         (Arch::X86_64, Os::Windows) if *target_env == Env::Gnu && *target_abi != CfgAbi::Llvm => {
