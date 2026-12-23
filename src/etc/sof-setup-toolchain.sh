@@ -30,7 +30,8 @@
 #       [--rebuild] [--force] [--print-env] [--quiet]
 #
 # Defaults:
-#   --llvm-build       \$LLVM_BUILD or \$HOME/work/llvm-project/build
+#   --llvm-build       \$LLVM_BUILD, /opt/sof-llvm (if sof-llvm-dev installed),
+#                      or \$HOME/work/llvm-project/build
 #   --toolchain-name   xtensa-llvm
 #   --target-spec      <rust-repo>/xtensa-intel_ace30_adsp-zephyr-elf.json
 #
@@ -44,7 +45,13 @@ set -euo pipefail
 # ----------------------------------------------------------------------
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-LLVM_BUILD="${LLVM_BUILD:-$HOME/work/llvm-project/build}"
+if [[ -n "${LLVM_BUILD:-}" ]]; then
+    :
+elif [[ -x "/opt/sof-llvm/bin/llvm-config" ]]; then
+    LLVM_BUILD="/opt/sof-llvm"
+else
+    LLVM_BUILD="$HOME/work/llvm-project/build"
+fi
 TOOLCHAIN_NAME="xtensa-llvm"
 TARGET_SPEC="${REPO_ROOT}/xtensa-intel_ace30_adsp-zephyr-elf.json"
 REBUILD=0
